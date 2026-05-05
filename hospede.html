@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Hóspedes</title>
+    <link rel="stylesheet" href="estilo/style.css">
+</head>
+
+<body>
+    <div class="topo">
+        <div class="btn-voltar">
+            <a href="index.html">
+                <h3>⬅️ Voltar</h3>
+            </a>
+        </div>
+    </div>
+
+    <div class="painel">
+        <img src="image/logo-hotel-paraiso.png" alt="logo">
+    </div>
+
+    <div class="fundo">
+
+        <div class="principal">
+            <!-- O "event.preventDefault()" Cria um alerta de preenchimento de campo -->
+            <form onsubmit="event.preventDefault(); cadastrar();">
+
+                <h1>CADASTRO DE HÓSPEDE</h1>
+
+                <label id="nome">Nome completo *</label>
+                <input type="text" id="nome" required>
+
+                <label>CPF</label>
+                <input type="text" name="cpf" id="cpf" maxlength="14" required>
+
+                <label>RG</label>
+                <input type="text" id="rg" required>
+
+                <label>Telefone</label>
+                <input type="text" id="telefone" required>
+
+                <label>E-mail</label>
+                <input type="text" id="email" placeholder="ex.: fulano@email.com" required>
+
+                <label>Data de Nascimento</label>
+                <input type="date" id="dtnascimento" required>
+
+                <label>Endereço</label>
+                <input type="text" id="endereco" required>
+
+                <label>Cidade</label>
+                <input type="text" id="cidade" required>
+
+                <label>Estado</label>
+                <input type="text" id="estado" required>
+
+                <label>País</label>
+                <input type="text" id="country" required>
+
+                <label>Nº de Acompanhantes</label>
+                <input type="number" id="quant-acompanhantes" required>
+
+                <label>Observações Especiais</label>
+                <textarea type="text" id="observacoes" rows="5" required></textarea>
+
+                <input class="botao-cadastrar" type="submit" value=" CADASTRAR " onclick="confirmacao()">
+
+
+                <input class="botao-cadastrar" type="submit" value=" LIMPAR " onclick="limpar()">
+
+
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+
+        function confirmacao() {
+            alert('Hóspede cadastrado com sucesso!');            
+        }
+
+        function limpar() {
+            window.location.reload();
+        }
+
+
+        document.getElementById('cpf').addEventListener('input', function (e) {
+            let valor = e.target.value;
+            // Remove tudo que não é número
+            valor = valor.replace(/\D/g, '');
+            // Aplica a máscara de CPF
+            valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+            valor = valor.replace(/(\d{3})(\d)/, '$1.$2');
+            valor = valor.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = valor;
+        });
+    </script>
+</body>
+
+</html>

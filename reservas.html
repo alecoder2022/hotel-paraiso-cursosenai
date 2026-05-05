@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas</title>
+    <link rel="stylesheet" href="estilo/style.css">
+    <link rel="stylesheet" href="estilo/style-galerias.css">
+</head>
+
+<body>
+    <div class="topo">
+        <div class="btn-voltar">
+            <a href="index.html">
+                <h3>⬅️ Voltar</h3>
+            </a>
+        </div>
+    </div>
+
+    <div class="painel">
+        <img src="image/logo-hotel-paraiso.png" alt="logo">
+    </div>
+
+    <div class="fundo">
+
+        <div class="principal">
+
+            <form onsubmit="event.preventDefault(); cadastrar();">
+
+                <h1>FAÇA JÁ SUA RESERVA</h1>
+
+                <label id="nome">Nome completo *</label>
+                <input type="text" id="nome" required>
+
+                <label>Telefone</label>
+                <input type="text" id="telefone" required>
+
+                <label>E-mail</label>
+                <input type="text" id="email" placeholder="ex.: fulano@email.com" required>
+
+                <label>Tipo de quarto</label>
+                <select id="tipo-quarto" required>
+                    <option value="default">-- Selecione --</option>
+                    <option value="suite1">Solteiro</option>
+                    <option value="suite2">Casal simples</option>
+                    <option value="suite3">Casal especial</option>
+                </select>
+
+                <label>Quantidade de hóspedes</label>
+                <input type="number" id="quant-hospedes" required>
+
+                <label>Data de entrada</label>
+                <input type="date" id="dtentrada" required>
+
+                <label>Data de saída</label>
+                <input type="date" id="dtsaida" required>
+
+                <label>Forma de Pagamento</label>
+                <select id="forma-pgto" required>
+                    <option value="default">-- Selecione --</option>
+                    <option value="credito">Cartão de Crédito</option>
+                    <option value="dinheiro">Dinheiro</option>
+                    <option value="pix">Pix</option>
+                </select>
+
+                <label>Possui Necessidades Especiais?</label>
+                <input type="checkbox" id="neces-espec" ><span class="opc">Sim</span>
+                <input type="checkbox" id="neces-espec" ><span class="opc">Não</span>
+
+                <label>Observações</label>
+                <textarea type="text" id="observacoes" rows="5" required></textarea>
+
+                <input class="botao-cadastrar" type="submit" value=" RESERVAR " onclick="confirmacao()">
+
+                <input class="botao-cadastrar" type="submit" value=" LIMPAR " onclick="limpar()">
+
+
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        function confirmacao() {
+            alert('Reserva feita com sucesso!');
+        }
+
+        function limpar() {
+            window.location.reload();
+        }
+    </script>
+
+</body>
+
+</html>
